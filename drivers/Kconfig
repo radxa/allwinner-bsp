@@ -86,6 +86,7 @@ source "$(BSP_TOP)drivers/nvmem/Kconfig"
 source "$(BSP_TOP)drivers/pm_domain/Kconfig"
 source "$(BSP_TOP)drivers/power/Kconfig"
 source "$(BSP_TOP)drivers/cpufreq/Kconfig"
+source "$(BSP_TOP)drivers/cpuidle/Kconfig"
 source "$(BSP_TOP)drivers/devfreq/Kconfig"
 source "$(BSP_TOP)drivers/dsufreq/Kconfig"
 

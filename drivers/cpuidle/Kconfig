@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config AW_SUN55I_A527_CPUIDLE
+	bool "WFI CPU idle driver for Allwinner A527"
+	depends on ARM64 && OF && SUSPEND && CPU_IDLE
+	depends on ARCH_SUNXI || COMPILE_TEST
+	depends on !ARM_PSCI_CPUIDLE
+	help
+	  Enable WFI idle states on Allwinner A527 without using PSCI
+	  CPU suspend calls. The suspend-to-idle callback lets the CPU idle
+	  core suspend timekeeping while all CPUs wait for a wakeup interrupt.
