@@ -83,6 +83,7 @@ obj-y += thermal/
 obj-y += nvmem/
 obj-y += power/
 obj-y += cpufreq/
+obj-y += cpuidle/
 obj-y += devfreq/
 obj-y += dsufreq/
 
