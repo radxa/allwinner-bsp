@@ -1196,6 +1196,8 @@ long g2d_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 		if (copy_from_user(fill_para, (g2d_fillrect_h *) arg,
 				   sizeof(g2d_fillrect_h))) {
 			ret = -EFAULT;
+			kfree(mixer_fill_para);
+			kfree(fill_para);
 			goto err_noput;
 		}
 		if (dbg_info) {
@@ -1207,6 +1209,8 @@ long g2d_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
 		mixer_fill_para->op_flag = OP_FILLRECT;
 
 		ret  = mixer_task_process(&para, mixer_fill_para, 1);
+		kfree(mixer_fill_para);
+		kfree(fill_para);
 #endif
 		break;
 	}
